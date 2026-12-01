@@ -1973,18 +1973,6 @@ cat target/resources/META-INF/MANIFEST.MF       # show MANFEST.MF supplemented w
 Manifest-Version: 1.0
 Created-By: Software Engineering project
 Main-Class: application.Application             <-- 'Main-Class' has been injected
-Class-Path: resources
-    libs/jackson/jackson-annotations-2.21.jar   <-- libraries added to Class-Path fiels
-    libs/jackson/jackson-core-2.21.0.jar
-    libs/jackson/jackson-databind-2.21.0.jar
-    libs/jspecify/jspecify-1.0.0.jar
-    libs/junit/junit-jupiter-api-6.1.0-M1.jar
-    libs/log4j/log4j-api-2.24.3.jar
-    libs/log4j/log4j-core-2.24.3.jar
-    libs/log4j/log4j-slf4j2-impl-2.24.3.jar
-    libs/log4j/slf4j-api-2.0.17.jar
-    libs/lombok/lombok-1.18.44.jar
-    libs/runtime-SE/runtimeSE-1.0.0-RELEASE.jar
 ```
 
 Run the new *stand-alone .jar:*

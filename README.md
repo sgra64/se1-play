@@ -1665,7 +1665,8 @@ Changes to be committed:
 Finally, commit staged files:
 
 ```sh
-git commit -m "add src/tests unit tests"    # commit test files
+# commit test files
+git commit -m "add src/tests unit tests, update module-info.java"
 ```
 
 The commit log now has 4 commits on the *main* branch:

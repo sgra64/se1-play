@@ -1675,7 +1675,7 @@ The commit log now has 4 commits on the *main* branch:
 git log --oneline                           # show commit log/history
 ```
 ```
-5cf0f7f (HEAD -> main) add src/tests unit tests
+5cf0f7f (HEAD -> main) add src/tests unit tests, update module-info.java
 fe284be add src/main
 dcf9764 add .gitignore
 e9c43c5 (tag: root) root commit (empty)
@@ -1782,7 +1782,7 @@ git log --oneline                           # show commit log/history
 ```
 ```
 ace56b4 (HEAD -> main) update application/package-info.java, javadoc @author
-5cf0f7f add src/tests unit tests
+5cf0f7f add src/tests unit tests, update module-info.java
 fe284be add src/main
 dcf9764 add .gitignore
 e9c43c5 (tag: root) root commit (empty)
@@ -1999,7 +1999,7 @@ git log --oneline                           # show commit log/history
 ```
 1e17517 (HEAD -> main) add src/resources/META-INF/MANIFEST.MF, jar packaging
 ace56b4 update application/package-info.java, javadoc @author
-5cf0f7f add src/tests unit tests
+5cf0f7f add src/tests unit tests, update module-info.java
 fe284be add src/main
 dcf9764 add .gitignore
 e9c43c5 (tag: root) root commit (empty)
@@ -2269,7 +2269,7 @@ git log --oneline               # show commit log/history
 2fa4602 (HEAD -> main) require module 'runtime-SE' in module-info.java
 1e17517 add src/resources/META-INF/MANIFEST.MF, jar packaging
 ace56b4 update application/package-info.java, javadoc @author
-5cf0f7f add src/tests unit tests
+5cf0f7f add src/tests unit tests, update module-info.java
 fe284be add src/main
 dcf9764 add .gitignore
 e9c43c5 (tag: root) root commit (empty)
@@ -2452,7 +2452,7 @@ ac7ed94 (HEAD -> main) add package 'optionals'
 2fa4602 require module 'runtime-SE' in module-info.java
 1e17517 add src/resources/META-INF/MANIFEST.MF, jar packaging
 ace56b4 update application/package-info.java, javadoc @author
-5cf0f7f add src/tests unit tests
+5cf0f7f add src/tests unit tests, update module-info.java
 fe284be add src/main
 dcf9764 add .gitignore
 e9c43c5 (tag: root) root commit (empty)

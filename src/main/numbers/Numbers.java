@@ -5,7 +5,7 @@ import java.util.Set;
 
 
 /**
- * Public interface with functions for the <i>"b1-numbers"</i> assignment.
+ * Public interface with functions for the <i>"c2-numbers"</i> assignment.
  * 
  * @version <code style=color:green>{@value application.package_info#Version}</code>
  * @author <code style=color:blue>{@value application.package_info#Author}</code>

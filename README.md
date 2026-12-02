@@ -1,14 +1,15 @@
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 <!-- B2 (SE-1)
 -->
-# B2: *numbers*
+# C2: *numbers*
 
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
-The assignment builds upon assignment [*B1: Project "se1-play"*](README.md)
+The assignment builds upon assignment
+[*C1: Project "se1-play"*](https://github.com/sgra64/se1-play/tree/main/README.md)
 and introduces software development on feature branches.
 
-Verify the status of project *"se1-play"* after assignment *B1*.
+Verify the status of project *"se1-play"* after assignment *C1*.
 Commands and expected results are shown below.
 
 <!-- 
@@ -48,16 +49,16 @@ find src                                         |  git pull && git push
 
 <table>
   <td valign="top">
-    <img src="markup/b1-status-1.png" width="360"/>
+    <img src="markup/c1-status-1.png" width="360"/>
   </td>
   <td valign="top">
-    <img src="markup/b1-status-2.png" width="360"/>
+    <img src="markup/c1-status-2.png" width="360"/>
   </td>
 </table>
 
 The *branch-structure* of the project is:
 
-<img src="markup/gitlog-1-after-b1.png" width="720"/>
+<img src="markup/gitlog-1-after-c1.png" width="720"/>
 
 All code parts have been committed to the *main* branch. Branch *git-modules*
 is used to maintain content of imported git-modules:
@@ -70,9 +71,9 @@ is used to maintain content of imported git-modules:
 
 The assignment will perform the following steps:
 
-1. [Refactor new Branch: *"b1-optionals"*](#1-refactor-new-branch-b1-optionals)
+1. [Create new Branch: *"c1-optionals"*](#1-create-new-branch-c1-optionals)
 
-1. [Setup Branch: *"b2-numbers"*](#2-setup-branch-b2-numbers)
+1. [Setup Branch: *"c2-numbers"*](#2-setup-branch-c2-numbers)
 
 1. [Implement *sum()*-Methods in *"NumbersImpl.java"*](#3-implement-sum---methods-in-numbersimpljava)
 
@@ -91,25 +92,84 @@ The assignment will perform the following steps:
 
 &nbsp;
 
-## 1. Refactor new Branch: *"b1-optionals"*
+## 1. Create new Branch: *"c1-optionals"*
 
-First, the *"optionals"* commit that has been been committed to the *main*
-branch will be refactored to a new branch named: *"b1-optionals"*.
+First, we include file
+[*OptionalsRunner.java*](OptionalsRunner.java) from the
+[*B.3* `Optional<T>`](https://github.com/sgra64/a15-setup/tree/b15-java-examples#b3-optionalt)
+exercise into the project under path: *src/main/java/optionals* as package
+*optionals*.
 
-The figure shows the new branch *"b1-optionals"* branched off the *main*
+Export package *optionals* in *module-info.java* to enable execution:
+
+```java
+module se1_play {
+
+    /* Open package to JUnit test runner and the javadoc compiler. */
+    opens application;
+    opens optionals;    // <-- add
+    ...
+}
+```
+
+Run the code:
+
+```sh
+# compile and run the project
+mk compile run  Kanne Becher Messer
+```
+
+Output shows the *Optional*-demo:
+
+```
+Der Preis für 'Kanne' ist: 1999 €-Cent
+Der Preis für 'Becher' ist: 749 €-Cent
+Der Artikel 'Messer' konnte nicht gefunden werden
+```
+
+Commit the new file to the *main*-branch.
+If not already tagged, tag the current commit as *"base":*
+
+```sh
+# tag the current commit on branch 'main' as 'base'
+git tag base
+
+git log --oneline
+```
+```
+909ae20 (tag: base, HEAD -> main) module-info.java require module 'runtime-SE'        <-- 'base' commit
+7e2d990 add src/resources/META-INF/MANIFEST.MF, jar packaging
+5dd1890 update application/package-info.java, javadoc @author
+bc107f2 add unit tests src/tests
+67d598c add src/main
+64a54c1 add .gitignore
+265ca9b (tag: root) root commit (empty)
+```
+
+Commit the new file to the *main*-branch.
+
+```sh
+git add src && git commit -m "add package 'optionals'"
+```
+
+
+&nbsp;
+
+Next, we want to run the demo on a new branch named: *"c1-optionals"* and
+refactor the project.
+
+
+The figure shows the new branch *"c1-optionals"* branched off the *main*
 branch at the commit tagged with *"base"* (one commit before the last commit).
-We will tag the commit as *"base"* (branch point) for branch *"b1-optionals"*
-and also for later branches *"b2-numbers"* and *"b3-streams":*
+We will tag the commit as *"base"* (branch point) for branch *"c1-optionals"*
+and also for later branches *"c2-numbers"* and *"c3-streams":*
 
 <img src="markup/gitlog-2-branch-optionals.png" width="720"/>
 
 
-Tag the commit prior to the last commit as *"base":*
+Show the commit log:
 
 ```sh
-# tag the commit before the last commit: HEAD~1 (read HEAD minus 1) as 'base'
-git tag base HEAD~1
-
 git log --oneline
 ```
 ```
@@ -123,14 +183,14 @@ bc107f2 add unit tests src/tests
 265ca9b (tag: root) root commit (empty)
 ```
 
-Next, a new branch *"b1-optionals"* is created off the *"base"* commit. Command
+Next, a new branch *"c1-optionals"* is created off the *"base"* commit. Command
 `git switch -c` creates a new branch (`-c`: *create*) and switches to it. The
 third argument `base` specifies the commit the new branch is branched-off.
 It can be a *tag*, a valid *commit id* or a relative reference auch as *HEAD~1:*
 
 ```sh
-# create new branch 'b1-optionals' at commit 'base' and switch to it
-git switch -c b1-optionals base
+# create new branch 'c1-optionals' at commit 'base' and switch to it
+git switch -c c1-optionals base
 
 # show current branches
 git branch
@@ -138,7 +198,7 @@ git branch
 ```
   git-modules
   main
-* b1-optionals      <-- new active branch (*)
+* c1-optionals      <-- new active branch (*)
 ```
 
 Next, *"optionals"* content previously committed to the *main* branch must
@@ -152,7 +212,7 @@ git checkout main -- .
 git status
 ```
 ```
-On branch b1-optionals              <-- new branch 'b1-optionals'
+On branch c1-optionals              <-- new branch 'c1-optionals'
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         modified:   src/main/module-info.java                   <-- modification
@@ -160,20 +220,20 @@ Changes to be committed:
 ```
 
 Checked-out content is already staged (shows in green) and can be committed
-to the new branch *b1-optionals:*
+to the new branch *c1-optionals:*
 
 ```sh
-# commit content to the 'b1-optionals' branch
+# commit content to the 'c1-optionals' branch
 git commit -m "add package 'optionals'"
 
-# show the git-log of the current branch 'b1-optionals'
+# show the git-log of the current branch 'c1-optionals'
 git log --oneline
 ```
 
-The *git log* shows the commit on the new branch *b1-optionals:*
+The *git log* shows the commit on the new branch *c1-optionals:*
 
 ```
-48f8ddb (HEAD -> b1-optionals) add package 'optionals'      <-- new commit on branch 'b1-optionals'
+48f8ddb (HEAD -> c1-optionals) add package 'optionals'      <-- new commit on branch 'c1-optionals'
 909ae20 (tag: base) module-info.java require module 'runtime-SE'  <-- 'base' commit
 ...
 ```
@@ -200,14 +260,14 @@ commit:
 # update branch pointer 'main' to point to 'base' commit
 git branch -f main base
 
-# show the git-log of the current branch 'b1-optionals'
+# show the git-log of the current branch 'c1-optionals'
 git log --oneline
 ```
 
 The *main* branch now points at the base commit:
 
 ```
-48f8ddb (HEAD -> b1-optionals) add package 'optionals'
+48f8ddb (HEAD -> c1-optionals) add package 'optionals'
 909ae20 (tag: base, main) module-info.java require module 'runtime-SE'
 ...
 ```
@@ -225,7 +285,7 @@ git log --oneline --graph --all
 <img src="markup/gitlog-3-branch-optionals-done.png" width="600"/>
 
 
-The *main* branch points at *base*. Branch *b1-optionals* is one commit ahead.
+The *main* branch points at *base*. Branch *c1-optionals* is one commit ahead.
 Other branches are unchanged.
 
 Test the new branches:
@@ -271,17 +331,17 @@ Hello, 'SE-1 Play' (version 1.0.0)
  - arg: main-branch
 ```
 
-Switch to the new branch *b1-optionals* and repeat:
+Switch to the new branch *c1-optionals* and repeat:
 
 ```sh
-# switch to branch 'b1-optionals'
-git switch b1-optionals
+# switch to branch 'c1-optionals'
+git switch c1-optionals
 
 # show 'src' content
 find src
 ```
 
-Now, *"optionals"* content showns on the *b1-optionals* branch:
+Now, *"optionals"* content showns on the *c1-optionals* branch:
 
 ```
 src/main
@@ -312,17 +372,17 @@ Der Artikel 'Messer' konnte nicht gefunden werden
 
 &nbsp;
 
-## 2. Setup Branch: *"b2-numbers"*
+## 2. Setup Branch: *"c2-numbers"*
 
-Create a new branch: *"b2-numbers"* off the *base* commit that will be used
+Create a new branch: *"c2-numbers"* off the *base* commit that will be used
 for the *"numbers"* examples.
 
-Think about commands or ask an AI such that a new branch *"b2-numbers"* is
+Think about commands or ask an AI such that a new branch *"c2-numbers"* is
 created as shown in the figure:
 
 <img src="markup/gitlog-4-branch-numbers.png" width="720"/>
 
-Make sure, no *"optionals"* content is on the new *"b2-numbers"* branch:
+Make sure, no *"optionals"* content is on the new *"c2-numbers"* branch:
 
 ```sh
 git branch          # shows 'numbers' as current branch
@@ -346,8 +406,8 @@ git remote add se1-repo https://github.com/sgra64/se1-play.git
 
 git remote -v                       # show name and URL of the new remote repository
 
-# fetch branch 'b2-numbers' from the remote repository
-git fetch se1-repo b2-numbers
+# fetch branch 'c2-numbers' from the remote repository
+git fetch se1-repo c2-numbers
 ```
 <!-- 
 ```
@@ -357,8 +417,8 @@ remote: Compressing objects: 100% (12/12), done.
 remote: Total 25 (delta 7), reused 22 (delta 7), pack-reused 3 (from 1)
 Unpacking objects: 100% (25/25), 17.24 KiB | 103.00 KiB/s, done.
 From https://github.com/sgra64/se1-play
- * branch            b2-numbers -> FETCH_HEAD
- * [new branch]      b2-numbers -> se1-repo/b2-numbers
+ * branch            c2-numbers -> FETCH_HEAD
+ * [new branch]      c2-numbers -> se1-repo/c2-numbers
 ```
 -->
 
@@ -372,16 +432,16 @@ Show the fetched remote branch:
 git branch -avv
 ```
 
-Output shows the new fetched remote branch: *se1-repo/b2-numbers* (in red):
+Output shows the new fetched remote branch: *se1-repo/c2-numbers* (in red):
 
 <img src="markup/numbers-2-show-fetched-branch.png" width="600"/>
 
 We can now include content from the fetched remote branch into the local
-branch *b2-numbers*:
+branch *c2-numbers*:
 
 ```sh
-# checkout files from the remote branch 'se1-repo/b2-numbers'
-git checkout se1-repo/b2-numbers -- \
+# checkout files from the remote branch 'se1-repo/c2-numbers'
+git checkout se1-repo/c2-numbers -- \
     src/main/numbers/Numbers.java \
     src/main/numbers/NumbersRunner.java
 
@@ -422,7 +482,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Public interface with functions for the <i>"b1-numbers"</i> assignment.
+ * Public interface with functions for the <i>"c2-numbers"</i> assignment.
  * 
  * @version <code style=color:green>{@value application.package_info#Version}</code>
  * @author <code style=color:blue>{@value application.package_info#Author}</code>
@@ -622,8 +682,8 @@ Hello, 'SE-1 Play' (numbers)
 Checkout the *unit-test* from the remote branch fetched before:
 
 ```sh
-# checkout test from the remote branch 'se1-repo/b2-numbers'
-git checkout se1-repo/b2-numbers -- \
+# checkout test from the remote branch 'se1-repo/c2-numbers'
+git checkout se1-repo/c2-numbers -- \
     src/tests/numbers/Numbers_1_sum_Tests.java \
     src/tests/numbers/TestData.java
 
@@ -725,8 +785,8 @@ Hello, 'SE-1 Play' (numbers)
 Fetch the corresponding tests:
 
 ```sh
-# checkout corresponding test-classes from remote branch 'se1-repo/b2-numbers'
-git checkout se1-repo/b2-numbers -- \
+# checkout corresponding test-classes from remote branch 'se1-repo/c2-numbers'
+git checkout se1-repo/c2-numbers -- \
     src/tests/numbers/Numbers_2_sum_positive_even_Tests.java \
     src/tests/numbers/Numbers_3_sum_recursion_Tests.java
 ```
@@ -751,7 +811,7 @@ When all tests are passing:
 1. Stage files of the current development for the next commit:
 
     ```
-    On branch b2-numbers
+    On branch c2-numbers
     Changes to be committed:
     (use "git restore --staged <file>..." to unstage)
             modified:   src/main/module-info.java
@@ -768,7 +828,7 @@ When all tests are passing:
 
 &nbsp;
 
-The commit is added to the *b2-numbers* branch:
+The commit is added to the *c2-numbers* branch:
 
 <img src="markup/gitlog-a-sum.png" width="720"/>
 
@@ -851,8 +911,8 @@ Checkout the the corresponding test-class *Numbers_4_find_first_Tests.java* from
 the remote branch:
 
 ```sh
-# checkout the corresponding test-class from remote branch 'se1-repo/b2-numbers'
-git checkout se1-repo/b2-numbers -- \
+# checkout the corresponding test-class from remote branch 'se1-repo/c2-numbers'
+git checkout se1-repo/c2-numbers -- \
     src/tests/numbers/Numbers_4_find_first_Tests.java
 ```
 
@@ -910,7 +970,7 @@ the remote branch:
 
 ```sh
 # checkout the test-class
-git checkout se1-repo/b2-numbers -- \
+git checkout se1-repo/c2-numbers -- \
     src/tests/numbers/Numbers_5_find_last_Tests.java
 
 # compile and run the 500'er tests
@@ -963,7 +1023,7 @@ the remote branch:
 
 ```sh
 # checkout the test-class
-git checkout se1-repo/b2-numbers -- \
+git checkout se1-repo/c2-numbers -- \
     src/tests/numbers/Numbers_6_find_all_Tests.java \
     src/tests/numbers/Matchers.java
 
@@ -994,7 +1054,7 @@ When all tests are passing:
 - Stage files of the current development for the next commit:
 
     ```
-    On branch b2-numbers
+    On branch c2-numbers
     Changes to be committed:
     (use "git restore --staged <file>..." to unstage)
             modified:   src/main/numbers/NumbersImpl.java
@@ -1009,7 +1069,7 @@ When all tests are passing:
 
 &nbsp;
 
-The commit is added to the *b2-numbers* branch:
+The commit is added to the *c2-numbers* branch:
 
 <img src="markup/gitlog-b-find.png" width="720"/>
 
@@ -1123,8 +1183,8 @@ Checkout the corresponding test-classes *Numbers_7a_find_sums_Tests.java* and
 *Numbers_7b_find_sums_duplicates_Tests.java* from the remote branch:
 
 ```sh
-# checkout the corresponding test-class from remote branch 'se1-repo/b2-numbers'
-git checkout se1-repo/b2-numbers -- \
+# checkout the corresponding test-class from remote branch 'se1-repo/c2-numbers'
+git checkout se1-repo/c2-numbers -- \
     src/tests/numbers/Numbers_7a_find_sums_Tests.java \
     src/tests/numbers/Numbers_7b_find_sums_duplicates_Tests.java
 ```
@@ -1186,7 +1246,7 @@ When all tests are passing:
 - Stage files of the current development for the next commit:
 
     ```
-    On branch b2-numbers
+    On branch c2-numbers
     Changes to be committed:
     (use "git restore --staged <file>..." to unstage)
             modified:   src/main/numbers/NumbersImpl.java
@@ -1199,7 +1259,7 @@ When all tests are passing:
 
 &nbsp;
 
-The commit is added to the *b2-numbers* branch:
+The commit is added to the *c2-numbers* branch:
 
 <img src="markup/gitlog-c-findsums.png" width="720"/>
 
@@ -1321,8 +1381,8 @@ Checkout the test-classes *Numbers_8a_find_all_sums_Tests.java* from the
 remote branch:
 
 ```sh
-# checkout the corresponding test-class from remote branch 'se1-repo/b2-numbers'
-git checkout se1-repo/b2-numbers -- \
+# checkout the corresponding test-class from remote branch 'se1-repo/c2-numbers'
+git checkout se1-repo/c2-numbers -- \
     src/tests/numbers/Numbers_8a_find_all_sums_Tests.java
 ```
 
@@ -1460,8 +1520,8 @@ Checkout the test-classes *Numbers_8a_find_all_sums_Tests.java* from the
 remote branch:
 
 ```sh
-# checkout the corresponding test-class from remote branch 'se1-repo/b2-numbers'
-git checkout se1-repo/b2-numbers -- \
+# checkout the corresponding test-class from remote branch 'se1-repo/c2-numbers'
+git checkout se1-repo/c2-numbers -- \
     src/tests/numbers/Numbers_8b_find_all_sums_XL_Tests.java
 ```
 
@@ -1512,7 +1572,7 @@ When all tests are passing:
 - Stage files of the current development for the next commit:
 
     ```
-    On branch b2-numbers
+    On branch c2-numbers
     Changes to be committed:
     (use "git restore --staged <file>..." to unstage)
             modified:   src/main/numbers/NumbersImpl.java
@@ -1526,7 +1586,7 @@ When all tests are passing:
 
 &nbsp;
 
-The figure shows the final branch *b2-numbers* has five commits:
+The figure shows the final branch *c2-numbers* has five commits:
 
 <img src="markup/gitlog-d-numbers.png" width="720"/>
 
@@ -1808,7 +1868,7 @@ Output:
 </table>
 
 In the second terminal, prepare that all tests are passing and commits are
-correctly recorded on branch *b2-numbers:*
+correctly recorded on branch *c2-numbers:*
 
 ```sh
 # run tests
@@ -1857,11 +1917,11 @@ src/tests/numbers/TestData.java
 Show lthe ocal *git* repository:
 
 ```sh
-# show the commit log for branch 'b2-numbers'
-git switch b2-numbers
+# show the commit log for branch 'c2-numbers'
+git switch c2-numbers
 git log --oneline
 
-# show all branches, including the remote branch 'se1-repo/b2-numbers'
+# show all branches, including the remote branch 'se1-repo/c2-numbers'
 git branch -avv
 ```
 

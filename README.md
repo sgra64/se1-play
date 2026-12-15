@@ -1665,7 +1665,8 @@ Changes to be committed:
 Finally, commit staged files:
 
 ```sh
-git commit -m "add src/tests unit tests"    # commit test files
+# commit test files
+git commit -m "add src/tests unit tests, update module-info.java"
 ```
 
 The commit log now has 4 commits on the *main* branch:
@@ -1674,7 +1675,7 @@ The commit log now has 4 commits on the *main* branch:
 git log --oneline                           # show commit log/history
 ```
 ```
-5cf0f7f (HEAD -> main) add src/tests unit tests
+5cf0f7f (HEAD -> main) add src/tests unit tests, update module-info.java
 fe284be add src/main
 dcf9764 add .gitignore
 e9c43c5 (tag: root) root commit (empty)
@@ -1781,7 +1782,7 @@ git log --oneline                           # show commit log/history
 ```
 ```
 ace56b4 (HEAD -> main) update application/package-info.java, javadoc @author
-5cf0f7f add src/tests unit tests
+5cf0f7f add src/tests unit tests, update module-info.java
 fe284be add src/main
 dcf9764 add .gitignore
 e9c43c5 (tag: root) root commit (empty)
@@ -1998,7 +1999,7 @@ git log --oneline                           # show commit log/history
 ```
 1e17517 (HEAD -> main) add src/resources/META-INF/MANIFEST.MF, jar packaging
 ace56b4 update application/package-info.java, javadoc @author
-5cf0f7f add src/tests unit tests
+5cf0f7f add src/tests unit tests, update module-info.java
 fe284be add src/main
 dcf9764 add .gitignore
 e9c43c5 (tag: root) root commit (empty)
@@ -2260,15 +2261,15 @@ Commit changes:
 ```sh
 git status                      # show changes made to the project
 
---> commit changes with message: "require module 'runtime-SE' in module-info.java"
+--> commit changes with message: "enable 'runtime-SE', update module-info.java, Application.java"
 
 git log --oneline               # show commit log/history
 ```
 ```
-2fa4602 (HEAD -> main) require module 'runtime-SE' in module-info.java
+2fa4602 (HEAD -> main) enable 'runtime-SE', update module-info.java, Application.java
 1e17517 add src/resources/META-INF/MANIFEST.MF, jar packaging
 ace56b4 update application/package-info.java, javadoc @author
-5cf0f7f add src/tests unit tests
+5cf0f7f add src/tests unit tests, update module-info.java
 fe284be add src/main
 dcf9764 add .gitignore
 e9c43c5 (tag: root) root commit (empty)
@@ -2448,10 +2449,10 @@ git log --oneline               # show commit log/history
 ```
 ```
 ac7ed94 (HEAD -> main) add package 'optionals'
-2fa4602 require module 'runtime-SE' in module-info.java
+2fa4602 enable 'runtime-SE', update module-info.java, Application.java
 1e17517 add src/resources/META-INF/MANIFEST.MF, jar packaging
 ace56b4 update application/package-info.java, javadoc @author
-5cf0f7f add src/tests unit tests
+5cf0f7f add src/tests unit tests, update module-info.java
 fe284be add src/main
 dcf9764 add .gitignore
 e9c43c5 (tag: root) root commit (empty)
@@ -2781,4 +2782,3 @@ Open *VSCode* and show the program and tests also run properly in the IDE:
 
 Script [*build.sh*](build.sh) summarizes commands to build the *se1-play*
 project.
-
